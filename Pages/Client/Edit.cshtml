@@ -1,0 +1,23 @@
+@page
+@model Rent.Pages.Client.EditModel
+
+<div class="container mt-4">
+    <h1>Редактировать клиента</h1>
+
+    <form method="post" class="mt-3">
+        <input type="hidden" asp-for="Client.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Имя</label>
+            <input asp-for="Client.FullName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Телефон</label>
+            <input asp-for="Client.Phone" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a asp-page="Index" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>

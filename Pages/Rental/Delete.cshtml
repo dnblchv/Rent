@@ -1,0 +1,13 @@
+@page
+@model Rent.Pages.Rental.DeleteModel
+
+<div class="container mt-4">
+    <h1>Удалить аренду</h1>
+
+    <p>Вы уверены, что хотите удалить аренду "@Model.Rental?.Equipment.Name" для клиента "@Model.Rental?.Client.FullName"?</p>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-page="Index" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+</div>

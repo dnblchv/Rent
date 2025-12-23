@@ -1,0 +1,23 @@
+@page
+@model Rent.Pages.Equipment.CreateModel
+
+<h1>Добавить оборудование</h1>
+
+<form method="post">
+    <div>
+        <label>Название</label>
+        <input asp-for="Equipment.Name" />
+    </div>
+    <div>
+        <label>Категория</label>
+        <input asp-for="Equipment.Category" />
+    </div>
+    <div>
+        <label>Цена за день</label>
+        <input asp-for="Equipment.DailyPrice" />
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a asp-page="Index">Назад</a>

@@ -1,0 +1,50 @@
+@page
+@model Rent.Pages.Equipment.IndexModel
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h1>Оборудование</h1>
+        <a class="btn btn-success" asp-page="Create">Добавить оборудование</a>
+    </div>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchString" value="@Model.SearchString" class="form-control" placeholder="Поиск по названию или категории" />
+            <button class="btn btn-primary" type="submit">Поиск</button>
+        </div>
+    </form>
+
+    <div class="mb-3">
+        <span>Сортировка:</span>
+        <a asp-page="./Index" asp-route-sortOrder="price" class="btn btn-outline-secondary btn-sm me-1">Цена ↑</a>
+        <a asp-page="./Index" asp-route-sortOrder="price_desc" class="btn btn-outline-secondary btn-sm">Цена ↓</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена/день</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.EquipmentList)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Category</td>
+                        <td>@item.DailyPrice</td>
+                        <td>
+                            <a class="btn btn-sm btn-primary me-1" asp-page="Edit" asp-route-id="@item.Id">Edit</a>
+                            <a class="btn btn-sm btn-danger" asp-page="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
